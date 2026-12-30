@@ -243,7 +243,7 @@ npm start
 
 The test suite contains 36 Node tests, four Rust tests and three Python integration tests. They exercise calculation timing, income rounding, negative balances, bilingual input, shortened forecasts, inconsistent imports, review drafts, account separation, backup restoration, provider fallback and HTTP request size limits. The browser suite checks four screens at eight widths in both languages, for 64 layout combinations. It also checks surplus, deficit and break-even budgets, the independent stress slider at 0%, 50% and 100%, workspace imports, review history after a reload and sign-out.
 
-The maintenance update was verified on Linux with Node.js 24 and Rust 1.101: strict TypeScript checking, all 36 Node tests in both standard and dependency-free builds, all four Rust tests, and all three Python integration tests passed. The [Verify workflow](.github/workflows/verify.yml) is configured to repeat these checks on Linux and Windows. Browser automation could not run here because the Chromium executable was unavailable. Native Windows launch, container execution, public HTTPS and live provider calls remain unverified. Earlier release checks are historical, not a substitute for verification of this revision.
+The maintenance update was verified on Linux with Node.js 24 and Rust 1.101: strict TypeScript checking, all 36 Node tests in both standard and dependency-free builds, all four Rust tests, and all three Python integration tests passed. The [Verify workflow](.github/workflows/verify.yml) repeats these checks on Linux and Windows. It verifies the exact triggering commit and handles SHA-1 and SHA-256 Git object formats. Linux CI also runs the pinned Chromium browser suite, a short synthetic load test, and an isolated container readiness check. Check the latest workflow status for the revision you intend to release; local browser execution, native Windows launch, public HTTPS and live provider calls remain separate verification gates.
 
 ```sh
 npm test
@@ -253,7 +253,7 @@ python analysis/test_report.py
 
 The Python tests use the built server module and compare the sample report, a 60-month deficit scenario and an invalid import. The Rust package uses only the standard library.
 
-The optional browser test uses a disposable in-memory service. To run it on a development computer, install Playwright separately, make it available with `PLAYWRIGHT_PACKAGE` pointing to its package directory and set `CHROME_PATH` to a Chromium or Chrome executable. If Playwright and its browser are already on the default module and browser paths, the overrides are unnecessary. Run `node tests/browser.cjs`.
+The browser test uses a disposable in-memory service. Playwright is pinned in the development lockfile. Run `npm ci`, `npx playwright install chromium`, `npm run build`, then `npm run test:browser`. On Linux CI, install system dependencies using `npx playwright install --with-deps chromium`. `PLAYWRIGHT_PACKAGE` and `CHROME_PATH` can still override the default installation for an existing local Chromium.
 
 See [the interface guide](docs/design.md) for the visual language, interaction rules and responsive checks.
 
@@ -298,7 +298,7 @@ npm run test:all
 npm run test:offline
 ```
 
-Check the [GitHub Actions results](https://github.com/shabbirmai124/FutureMe-AI/actions) for the exact revision being released. A failed checkout is an infrastructure failure, not a passing application test. Do not deploy until the required checks pass. Browser, live payment and AI-provider checks require separate verification; see the [operations guide](docs/operations.md).
+Check the [GitHub Actions results](https://github.com/shabbirmai124/FutureMe-AI/actions) for the exact revision being released. A failed checkout is an infrastructure failure, not a passing application test. Do not deploy until the required checks pass. Linux CI exercises responsive browser flows, a short synthetic load and a Docker readiness check. To run the container smoke test locally, use `bash scripts/container-smoke.sh` with Docker and Compose installed. It builds an isolated test container without exposing ports or using live credentials. Live payments, AI provider calls and public HTTPS still require separate verification; see the [operations guide](docs/operations.md).
 
 ## License
 

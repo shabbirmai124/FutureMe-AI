@@ -20,7 +20,7 @@ jobs:
       matrix:
         os: [ubuntu-latest, windows-latest]
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - name: Select repository object format
         shell: bash
@@ -55,3 +55,15 @@ jobs:
         run: cargo test --locked --offline --manifest-path analysis/Cargo.toml
       - name: Verify dependency-free build
         run: npm run test:offline
+      - name: Install pinned Chromium for browser checks
+        if: runner.os == 'Linux'
+        run: npx --no-install playwright install --with-deps chromium
+      - name: Check English and Bangla browser flows
+        if: runner.os == 'Linux'
+        run: npm run test:browser
+      - name: Check local service under a short synthetic load
+        if: runner.os == 'Linux'
+        run: node scripts/load.cjs 15
+      - name: Validate container image and readiness
+        if: runner.os == 'Linux'
+        run: bash scripts/container-smoke.sh

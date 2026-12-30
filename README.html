@@ -636,25 +636,28 @@ imports, review history after a reload and sign-out.</p>
 1.101: strict TypeScript checking, all 36 Node tests in both standard
 and dependency-free builds, all four Rust tests, and all three Python
 integration tests passed. The <a
-href=".github/workflows/verify.yml">Verify workflow</a> is configured to
-repeat these checks on Linux and Windows. Browser automation could not
-run here because the Chromium executable was unavailable. Native Windows
-launch, container execution, public HTTPS and live provider calls remain
-unverified. Earlier release checks are historical, not a substitute for
-verification of this revision.</p>
+href=".github/workflows/verify.yml">Verify workflow</a> repeats these
+checks on Linux and Windows. It verifies the exact triggering commit and
+handles SHA-1 and SHA-256 Git object formats. Linux CI also runs the
+pinned Chromium browser suite, a short synthetic load test, and an
+isolated container readiness check. Check the latest workflow status for
+the revision you intend to release; local browser execution, native
+Windows launch, public HTTPS and live provider calls remain separate
+verification gates.</p>
 <pre class="sh"><code>npm test
 cargo test --offline --manifest-path analysis/Cargo.toml
 python analysis/test_report.py</code></pre>
 <p>The Python tests use the built server module and compare the sample
 report, a 60-month deficit scenario and an invalid import. The Rust
 package uses only the standard library.</p>
-<p>The optional browser test uses a disposable in-memory service. To run
-it on a development computer, install Playwright separately, make it
-available with <code>PLAYWRIGHT_PACKAGE</code> pointing to its package
-directory and set <code>CHROME_PATH</code> to a Chromium or Chrome
-executable. If Playwright and its browser are already on the default
-module and browser paths, the overrides are unnecessary. Run
-<code>node tests/browser.cjs</code>.</p>
+<p>The browser test uses a disposable in-memory service. Playwright is
+pinned in the development lockfile. Run <code>npm ci</code>,
+<code>npx playwright install chromium</code>,
+<code>npm run build</code>, then <code>npm run test:browser</code>. On
+Linux CI, install system dependencies using
+<code>npx playwright install --with-deps chromium</code>.
+<code>PLAYWRIGHT_PACKAGE</code> and <code>CHROME_PATH</code> can still
+override the default installation for an existing local Chromium.</p>
 <p>See <a href="docs/design.md">the interface guide</a> for the visual
 language, interaction rules and responsive checks.</p>
 <h3 id="reproduce-the-screenshots">Reproduce the screenshots</h3>
@@ -750,6 +753,25 @@ self-contained README.html.</td>
 <p>For environment variables, API routes, organization seats and
 deployment prerequisites, see <a
 href="docs/operations.md">Operations</a>.</p>
+<h3 id="release-verification">Release verification</h3>
+<p>Before deploying a new revision, run the following from the
+repository root with Node.js 24+, Python 3 and stable Rust
+installed:</p>
+<pre class="sh"><code>npm ci
+npm run test:all
+npm run test:offline</code></pre>
+<p>Check the <a
+href="https://github.com/shabbirmai124/FutureMe-AI/actions">GitHub
+Actions results</a> for the exact revision being released. A failed
+checkout is an infrastructure failure, not a passing application test.
+Do not deploy until the required checks pass. Linux CI exercises
+responsive browser flows, a short synthetic load and a Docker readiness
+check. To run the container smoke test locally, use
+<code>bash scripts/container-smoke.sh</code> with Docker and Compose
+installed. It builds an isolated test container without exposing ports
+or using live credentials. Live payments, AI provider calls and public
+HTTPS still require separate verification; see the <a
+href="docs/operations.md">operations guide</a>.</p>
 <h2 id="license">License</h2>
 <p><a href="LICENSE">Apache License 2.0</a></p>
 </main>
