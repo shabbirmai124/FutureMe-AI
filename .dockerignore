@@ -1,0 +1,14 @@
+.git
+.github
+node_modules
+private
+.env
+.env.*
+**/*.sqlite*
+**/*.db
+**/*.db-wal
+**/*.db-shm
+analysis/target
+**/__pycache__
+coverage
+*.log
