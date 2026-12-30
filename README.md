@@ -288,6 +288,18 @@ Guest drafts clear when the tab reloads. Save a file first. An account session c
 
 For environment variables, API routes, organization seats and deployment prerequisites, see [Operations](docs/operations.md).
 
+### Release verification
+
+Before deploying a new revision, run the following from the repository root with Node.js 24+, Python 3 and stable Rust installed:
+
+```sh
+npm ci
+npm run test:all
+npm run test:offline
+```
+
+Check the [GitHub Actions results](https://github.com/shabbirmai124/FutureMe-AI/actions) for the exact revision being released. A failed checkout is an infrastructure failure, not a passing application test. Do not deploy until the required checks pass. Browser, live payment and AI-provider checks require separate verification; see the [operations guide](docs/operations.md).
+
 ## License
 
 [Apache License 2.0](LICENSE)
