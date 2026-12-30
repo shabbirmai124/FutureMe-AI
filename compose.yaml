@@ -1,0 +1,38 @@
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    read_only: true
+    init: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    environment:
+      FUTUREME_ORIGIN: https://${DOMAIN:?Set DOMAIN}
+      STRIPE_SECRET_KEY: ${STRIPE_SECRET_KEY:-}
+      STRIPE_WEBHOOK_SECRET: ${STRIPE_WEBHOOK_SECRET:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_MODEL: ${OPENAI_MODEL:-}
+    volumes:
+      - records:/data
+    healthcheck:
+      test: ["CMD","node","-e","const r=require('node:http').get('http://127.0.0.1:8765/healthz',{headers:{host:new URL(process.env.FUTUREME_ORIGIN).host}},s=>process.exit(s.statusCode===200?0:1));r.on('error',()=>process.exit(1))"]
+      interval: 20s
+      timeout: 4s
+      retries: 3
+  edge:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    environment:
+      DOMAIN: ${DOMAIN:?Set DOMAIN}
+    ports: ["80:80","443:443"]
+    depends_on:
+      app:
+        condition: service_healthy
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - certificates:/data
+      - config:/config
+volumes:
+  records: {}
+  certificates: {}
+  config: {}

@@ -1,0 +1,31 @@
+{
+  "name": "futureme-ai",
+  "version": "2.2.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "npm run typecheck && node scripts/build.mjs",
+    "start": "node dist/FutureMe.cjs",
+    "sandbox": "node dist/FutureMe.cjs --sandbox",
+    "test": "npm run build && node --test tests/*.test.cjs",
+    "benchmark": "node scripts/load.cjs 600",
+    "format": "prettier --write src public scripts tests examples/*.json package.json tsconfig.json --no-error-on-unmatched-pattern",
+    "build:offline": "node scripts/build.mjs --offline",
+    "test:offline": "node scripts/build.mjs --offline && node --test tests/*.test.cjs",
+    "test:browser": "node tests/browser.cjs",
+    "figures": "node docs/figures.mjs",
+    "test:rust": "cargo test --offline --manifest-path analysis/Cargo.toml",
+    "test:python": "python analysis/test_report.py",
+    "test:all": "npm test && npm run test:rust && npm run test:python"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.5",
+    "esbuild": "0.27.4",
+    "prettier": "3.8.1",
+    "typescript": "5.9.3"
+  }
+}

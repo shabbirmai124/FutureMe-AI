@@ -1,0 +1,49 @@
+{
+  "opening": 50000,
+  "income": 30000,
+  "spending": 20000,
+  "weekly": 360,
+  "months": 12,
+  "incomeBps": 0,
+  "spendingBps": 0,
+  "paths": [
+    {
+      "minutes": 0,
+      "events": []
+    },
+    {
+      "minutes": 360,
+      "events": [
+        {
+          "from": 1,
+          "to": 1,
+          "income": 0,
+          "cost": 12000
+        },
+        {
+          "from": 7,
+          "to": 12,
+          "income": 4000,
+          "cost": 0
+        }
+      ]
+    },
+    {
+      "minutes": 180,
+      "events": [
+        {
+          "from": 1,
+          "to": 12,
+          "income": 0,
+          "cost": 2000
+        },
+        {
+          "from": 4,
+          "to": 12,
+          "income": 5000,
+          "cost": 0
+        }
+      ]
+    }
+  ]
+}
