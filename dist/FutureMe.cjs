@@ -1877,12 +1877,26 @@ function create({
       if (method !== "GET") {
         if (req.headers["content-type"]?.split(";")[0] !== "application/json" || !webhook && req.headers["x-futureme"] !== "1")
           fail(403, "origin");
-        req.setEncoding("utf8");
-        for await (const chunk of req) {
-          raw += chunk;
-          if (raw.length > 6e4) fail(413, "too_large");
+        const MAX_BODY_BYTES = 6e4;
+        const rejectLargeBody = () => {
+          res.setHeader("Connection", "close");
+          req.resume();
+          fail(413, "too_large");
+        };
+        if (Number(req.headers["content-length"]) > MAX_BODY_BYTES)
+          rejectLargeBody();
+        const chunks = [];
+        let bytes = 0;
+        for await (const chunk of req.iterator({ destroyOnReturn: false })) {
+          const data = Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk);
+          bytes += data.length;
+          if (bytes > MAX_BODY_BYTES) rejectLargeBody();
+          chunks.push(data);
         }
         try {
+          raw = new TextDecoder("utf-8", { fatal: true }).decode(
+            Buffer.concat(chunks)
+          );
           body = JSON.parse(raw);
         } catch {
           fail(422, "invalid");

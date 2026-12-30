@@ -1,6 +1,13 @@
 # FutureMe AI
 
-**A career decision planner for people who need to weigh cash, time and uncertainty together.** Compare three paths, find the month when a new commitment might pay off, and test one assumption over 90 days.
+**A bilingual career and financial planning tool for comparing cash-flow scenarios, testing downside risk and building evidence-based 90-day plans.**
+
+[![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE) [![Node.js 24+](https://img.shields.io/badge/Node.js-24%2B-339933)](https://nodejs.org) [![Verify](https://github.com/shabbirmai124/FutureMe-AI/actions/workflows/verify.yml/badge.svg)](https://github.com/shabbirmai124/FutureMe-AI/actions/workflows/verify.yml)
+
+- **Compare before committing:** model the current path, a course and freelancing on a shared budget over 1–60 months.
+- **Understand risk:** inspect cash shortfalls, break-even timing, extra-income sensitivity and weekly effort.
+- **Act on evidence:** create a 90-day plan, record reviews and export a portable workspace in English or Bangla.
+- **Run locally:** open the standalone HTML without an account, or run the Node/SQLite service for saved decisions. Optional AI guidance and payment integration are staged features, not required for planning.
 
 [Quick start](#quick-start) · [Worked example](#worked-example) · [90-day plan](#90-day-plan) · [Development](#development) · [Privacy](#privacy) · [Operations guide](docs/operations.md)
 
@@ -229,14 +236,14 @@ npm start
 | [scripts](scripts) | Build and load-test tooling |
 | [tests](tests) | Automated checks with fictional accounts and temporary databases |
 | [docs](docs) | Operations and design guides, screenshot and figure scripts, ten PNG screenshots and eleven SVG illustrations |
-| `dist/` | Generated downloads, rebuilt locally and excluded from Git |
+| `dist/` | Checked-in generated downloads for offline use; rebuild after source changes |
 | `private/` | Local account database, excluded from Git and uploads |
 
 ### Verification
 
-The 2.2 checks cover 35 Node tests, four Rust tests and three Python integration tests. They exercise calculation timing, income rounding, negative balances, bilingual input, shortened forecasts, inconsistent imports, review drafts, account separation, backup restoration and provider fallback. The browser suite checks four screens at eight widths in both languages, for 64 layout combinations. It also checks surplus, deficit and break-even budgets, the independent stress slider at 0%, 50% and 100%, workspace imports, review history after a reload and sign-out.
+The test suite contains 36 Node tests, four Rust tests and three Python integration tests. They exercise calculation timing, income rounding, negative balances, bilingual input, shortened forecasts, inconsistent imports, review drafts, account separation, backup restoration, provider fallback and HTTP request size limits. The browser suite checks four screens at eight widths in both languages, for 64 layout combinations. It also checks surplus, deficit and break-even budgets, the independent stress slider at 0%, 50% and 100%, workspace imports, review history after a reload and sign-out.
 
-The interface update was checked on Linux using Node 24, Chromium 138 and Rust 1.85.1. Both the standard and offline builds passed the 35 Node tests and browser suite. The four Rust tests ran with `rustc --test --edition=2021`, and all three Python tests passed. A 15-second local smoke test completed 300 requests without errors against in-memory SQLite. This short test gives no production capacity estimate. The cloud-mode service also passed a local restart and host validation check. Native Windows launch, Safari, Firefox, container execution, public HTTPS and real provider calls remain unverified.
+The maintenance update was verified on Linux with Node.js 24 and Rust 1.101: strict TypeScript checking, all 36 Node tests in both standard and dependency-free builds, all four Rust tests, and all three Python integration tests passed. The [Verify workflow](.github/workflows/verify.yml) is configured to repeat these checks on Linux and Windows. Browser automation could not run here because the Chromium executable was unavailable. Native Windows launch, container execution, public HTTPS and live provider calls remain unverified. Earlier release checks are historical, not a substitute for verification of this revision.
 
 ```sh
 npm test

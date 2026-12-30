@@ -1,0 +1,20 @@
+.git
+.github
+node_modules
+private
+.env
+.env.*
+**/*.sqlite*
+**/*.db*
+**/*.pem
+**/*.key
+analysis/target
+**/__pycache__
+coverage
+*.log
+# Runtime bundle is built from source inside Docker.
+dist
+README.html
+docs
+examples
+tests

@@ -1,0 +1,24 @@
+# Dependencies and local tooling
+node_modules/
+analysis/target/
+__pycache__/
+*.py[cod]
+.coverage
+coverage/
+*.log
+.DS_Store
+Thumbs.db
+
+# Local databases and sensitive configuration
+private/
+.env
+.env.*
+!.env.example
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.db
+*.db-*
+*.pem
+*.key

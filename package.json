@@ -1,6 +1,7 @@
 {
   "name": "futureme-ai",
   "version": "2.2.0",
+  "description": "Bilingual career and financial planning with cash-flow scenarios, downside risk analysis, and 90-day action plans.",
   "private": true,
   "license": "Apache-2.0",
   "engines": {

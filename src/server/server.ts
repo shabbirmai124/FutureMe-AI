@@ -470,12 +470,28 @@ export function create({
           (!webhook && req.headers["x-futureme"] !== "1")
         )
           fail(403, "origin");
-        req.setEncoding("utf8");
-        for await (const chunk of req) {
-          raw += chunk;
-          if (raw.length > 60000) fail(413, "too_large");
+        // Limit encoded bytes, not JavaScript UTF-16 code units. Leave the
+        // stream intact on early exit so the client receives a JSON 413.
+        const MAX_BODY_BYTES = 60_000;
+        const rejectLargeBody = () => {
+          res.setHeader("Connection", "close");
+          req.resume();
+          fail(413, "too_large");
+        };
+        if (Number(req.headers["content-length"]) > MAX_BODY_BYTES)
+          rejectLargeBody();
+        const chunks: Buffer[] = [];
+        let bytes = 0;
+        for await (const chunk of req.iterator({ destroyOnReturn: false })) {
+          const data = Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk);
+          bytes += data.length;
+          if (bytes > MAX_BODY_BYTES) rejectLargeBody();
+          chunks.push(data);
         }
         try {
+          raw = new TextDecoder("utf-8", { fatal: true }).decode(
+            Buffer.concat(chunks),
+          );
           body = JSON.parse(raw);
         } catch {
           fail(422, "invalid");
