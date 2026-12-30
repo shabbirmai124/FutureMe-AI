@@ -44,7 +44,7 @@ For an end-to-end check, use an eligible account with a saved comparison and exp
 
 ### Release checks
 
-The GitHub workflow runs on Windows and Ubuntu after push, pull request or manual dispatch. It runs TypeScript, Rust, Python, Chromium and offline checks, then starts the Windows launcher against a temporary database on Windows. Inspect both jobs before release. The workflow needs no provider keys and uses synthetic events. Local Linux tests passed. Windows, Docker execution, public TLS, provider credentials, live payments and recovery on the target host remain unverified.
+The GitHub workflow runs on Windows and Ubuntu after a push to main, pull request or manual dispatch. Both jobs run TypeScript, Node.js, Rust, Python and dependency-free build checks. Linux additionally verifies English and Bangla Chromium flows at multiple viewport sizes, short synthetic load and isolated Docker container readiness. The Windows job starts the downloadable launcher with `--headless` against a temporary database and checks service readiness without opening a desktop browser. Inspect both jobs for the exact revision before release. The workflow needs no provider keys and uses synthetic data. A green workflow does not verify interactive desktop browser launch, public TLS, live provider calls, live payments or recovery on the target host.
 
 Before a public launch, address the single-host failure mode, centralized rate limits, account recovery and MFA, operator permissions, encrypted backups, monitoring, incident handling, retention and payment reconciliation. Arrange security and privacy review and load-test the chosen deployment. The current process-wide authentication throttle is shared across users.
 

@@ -640,10 +640,11 @@ href=".github/workflows/verify.yml">Verify workflow</a> repeats these
 checks on Linux and Windows. It verifies the exact triggering commit and
 handles SHA-1 and SHA-256 Git object formats. Linux CI also runs the
 pinned Chromium browser suite, a short synthetic load test, and an
-isolated container readiness check. Check the latest workflow status for
-the revision you intend to release; local browser execution, native
-Windows launch, public HTTPS and live provider calls remain separate
-verification gates.</p>
+isolated container readiness check. Windows CI checks the downloadable
+launcher in headless mode with a temporary database. Check the latest
+workflow status for the revision you intend to release; interactive
+Windows desktop browser launch, public HTTPS and live provider calls
+remain separate verification gates.</p>
 <pre class="sh"><code>npm test
 cargo test --offline --manifest-path analysis/Cargo.toml
 python analysis/test_report.py</code></pre>

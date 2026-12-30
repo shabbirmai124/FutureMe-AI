@@ -55,6 +55,9 @@ jobs:
         run: cargo test --locked --offline --manifest-path analysis/Cargo.toml
       - name: Verify dependency-free build
         run: npm run test:offline
+      - name: Verify downloadable Windows launcher
+        if: runner.os == 'Windows'
+        run: python scripts/test-windows-launcher.py
       - name: Install pinned Chromium for browser checks
         if: runner.os == 'Linux'
         run: npx --no-install playwright install --with-deps chromium

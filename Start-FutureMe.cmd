@@ -27,5 +27,10 @@ if not exist "%APP%" (
   pause
   exit /b 1
 )
+if /I "%~1"=="--headless" (
+  node.exe "%APP%" --sandbox
+  if errorlevel 1 exit /b 1
+  exit /b 0
+)
 node.exe "%APP%" --open --sandbox
 if errorlevel 1 pause
