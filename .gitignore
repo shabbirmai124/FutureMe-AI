@@ -1,0 +1,17 @@
+node_modules/
+private/
+.env
+.env.*
+!.env.example
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite-journal
+*.db
+*.db-wal
+*.db-shm
+analysis/target/
+__pycache__/
+*.py[cod]
+coverage/
+*.log
